@@ -1,0 +1,27 @@
+{
+  "name": "ivanretail",
+  "version": "1.0.0",
+  "main": "cypress.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cypress:run": "cypress run",
+    "merge:reports": "mochawesome-merge cypress/reports/mocha/*.json -o cypress/reports/mocha/merged-report.json",
+    "generate:report": "marge cypress/reports/mocha/merged-report.json -o cypress/reports/mocha",
+    "report": "npm run cypress:run && npm run merge:reports && npm run generate:report",
+    "Ivan": "cypress run report --headed --browser chrome --spec cypress/e2e/features/**/*.feature"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^23.2.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.7",
+    "cypress-file-upload": "^5.0.8",
+    "cypress-iframe": "^1.0.1",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mocha": "^11.7.5",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
